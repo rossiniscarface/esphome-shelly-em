@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-13)
 
 - ESP32: answer HTTP 503 when the meter data is stale. The ESP-IDF web server sent 500 for every status code it
   does not know (the body already said 503).
