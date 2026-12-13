@@ -69,7 +69,9 @@ def _final_validate(config):
     txt = {
         "id": Lambda("return esphome::shelly_em::device_id();"),
         "mac": Lambda("return esphome::shelly_em::mac_pretty();"),
-        "app": "shellypro3em",  # value the emulation was first tested with on a Solakon ONE
+        # A real Pro 3EM announces "Pro3EM" here as far as known (like "app" in Shelly.GetDeviceInfo). The emulation
+        # keeps "shellypro3em" because that is what the Solakon ONE was tested with; "Pro3EM" is untested with it.
+        "app": "shellypro3em",
         "model": MODEL,
         "gen": str(config[CONF_GEN]),
         "ver": config[CONF_FIRMWARE_VERSION],

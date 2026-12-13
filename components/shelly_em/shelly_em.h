@@ -74,6 +74,9 @@ class ShellyEm : public Component, public AsyncWebHandler {
   uint8_t gen_{2};
   const char *fw_ver_{""};
   const char *fw_id_{""};
+  // Written in the main loop (sensor callback), read in the web server: on the ESP32 that is the httpd task. No lock
+  // on purpose: each value is one aligned 32-bit word or a bool, and a request that sees the new power with the old
+  // time (or the other way round) only answers once with a value or a timeout that is off by one update.
   float power_w_{0};
   uint32_t power_ms_{0};
   bool has_power_{false};

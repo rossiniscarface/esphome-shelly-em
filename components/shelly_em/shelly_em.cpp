@@ -87,7 +87,7 @@ static void add_field(std::string &out, const char *key, int64_t centi) {
 }
 
 static int64_t energy_centi(sensor::Sensor *sensor) {
-  if (sensor == nullptr || !sensor->has_state() || std::isnan(sensor->state))
+  if (sensor == nullptr || !sensor->has_state() || !std::isfinite(sensor->state))
     return 0;
   return llround((double) sensor->state * 100.0);
 }
@@ -141,7 +141,7 @@ static bool top_level_value(const std::string &json, const char *key, std::strin
 
 void ShellyEm::setup() {
   this->power_->add_on_state_callback([this](float value) {
-    if (std::isnan(value))
+    if (!std::isfinite(value))  // lroundf() of NaN or infinity is undefined
       return;
     this->power_w_ = value;
     this->power_ms_ = millis();
@@ -205,7 +205,8 @@ void ShellyEm::handleRequest(AsyncWebServerRequest *request) {
   } else if (strncmp(path, "/rpc/", 5) == 0 && path[5] != '\0') {
     code = this->build_result(path + 5, out);
   } else if (request->method() == HTTP_POST) {
-    // The web servers only pass on a body with a Content-Type other than form data (curl -d sends form data)
+    // Form data (curl -d) never arrives as a body. Without any Content-Type the ESP8266 server passes the body on,
+    // the ESP-IDF one does not (then 400 here).
     if (too_long) {
       code = error(out, 400, "Request too long");
     } else if (body.empty()) {

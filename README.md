@@ -65,8 +65,8 @@ Then let the battery search for a Shelly meter (Solakon ONE: in the Solakon app)
 | Option | Default | Meaning |
 |---|---|---|
 | `power` | required | sensor with the power balance in W, + import / − export |
-| `energy_import` | none | sensor with the imported energy in Wh (`EMData.GetStatus`) |
-| `energy_export` | none | sensor with the exported energy in Wh |
+| `energy_import` | none | sensor with the imported energy in Wh (`EMData.GetStatus`); not kWh, so no `multiply: 0.001` on the source sensor |
+| `energy_export` | none | sensor with the exported energy in Wh, like `energy_import` |
 | `timeout` | `10s` | answer 503 if the power sensor is older than this |
 | `offset` | `0` | W added to the reported power (positive: the battery keeps a little import) |
 | `gen` | `2` | Shelly generation in `Shelly.GetDeviceInfo` and the mDNS TXT record |

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- A power or energy value of ±infinity is ignored like NaN (rounding it was undefined behaviour).
+- README: the energy sensors must be in Wh, not kWh. Comments on the mDNS `app` value, the body handling of
+  the two web servers and the values shared between the main loop and the ESP32 web server task.
+- CI: actions pinned to commit SHAs.
+
 ## 0.1.2 (2026-12-13)
 
 - `POST /rpc` without a usable JSON body (none, more than 512 bytes, or sent as form data, which is what `curl -d`
