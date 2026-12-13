@@ -1,0 +1,51 @@
+# Build test: shelly_em with a template power sensor (no meter needed). Access point "shelly-em-esp32c6", no password.
+esphome:
+  name: shelly-em-esp32c6
+
+esp32:
+  board: seeed_xiao_esp32c6
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+
+logger:
+
+wifi:
+  ap:
+    ssid: shelly-em-esp32c6
+
+web_server:
+  port: 80
+  auth:
+    username: admin
+    password: test
+
+sensor:
+  - platform: template
+    id: power_balance
+    name: "Power balance"
+    unit_of_measurement: W
+    lambda: return -123.4;
+    update_interval: 1s
+  - platform: template
+    id: energy_import
+    name: "Energy import"
+    unit_of_measurement: Wh
+    lambda: return 1234567.0;
+    update_interval: 10s
+  - platform: template
+    id: energy_export
+    name: "Energy export"
+    unit_of_measurement: Wh
+    lambda: return 7654.0;
+    update_interval: 10s
+
+shelly_em:
+  power: power_balance
+  energy_import: energy_import
+  energy_export: energy_export

@@ -1,0 +1,12 @@
+# Changelog
+
+## Unreleased
+
+First version, as an ESPHome external component (it started as a header included from the device YAML).
+
+- Shelly Pro 3EM HTTP RPC API: `EM.GetStatus`, `EMData.GetStatus`, `EM.GetConfig`, `Shelly.GetDeviceInfo`,
+  `Shelly.ListMethods`, as `GET`/`POST /rpc/<Method>`, `POST /rpc` (JSON-RPC envelope) and `GET /shelly`.
+- mDNS `_shelly._tcp` announced by the component (and the TXT records on `_http` on ESP8266).
+- Options `power`, `energy_import`, `energy_export`, `timeout`, `offset`, `gen`, `firmware_version`, `fw_id`,
+  `mdns`.
+- ESP8266 (Arduino) and ESP32 (ESP-IDF).
