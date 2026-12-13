@@ -203,6 +203,15 @@ void ShellyEm::handleRequest(AsyncWebServerRequest *request) {
     code = this->build_result("Shelly.ListMethods", out);
   }
   ESP_LOGV(TAG, "%s -> %d", path, code);
+#ifdef USE_ESP32
+  if (code == 503) {
+    // The ESP-IDF web server only knows a few status codes and sends 500 for the others: set the line ourselves
+    auto *response = request->beginResponse(code, "application/json", out);
+    httpd_resp_set_status(*request, "503 Service Unavailable");
+    request->send(response);
+    return;
+  }
+#endif
   request->send(code, "application/json", out.c_str());
 }
 
