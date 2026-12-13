@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-13)
 
 First version, as an ESPHome external component (it started as a header included from the device YAML).
 
