@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 (2026-12-13)
 
 - A power or energy value of ±infinity is ignored like NaN (rounding it was undefined behaviour).
 - README: the energy sensors must be in Wh, not kWh. Comments on the mDNS `app` value, the body handling of

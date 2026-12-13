@@ -10,7 +10,7 @@ esp8266:
 external_components:
   - source: github://openmeter-at/esphome-amis@v0.2.0
     components: [amis]
-  - source: github://rossiniscarface/esphome-shelly-em@v0.1.2
+  - source: github://rossiniscarface/esphome-shelly-em@v0.1.3
     components: [shelly_em]
 
 logger:
