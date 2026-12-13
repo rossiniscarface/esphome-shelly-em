@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.target }} (ESPHome ${{ matrix.esphome }})
+    runs-on: ubuntu-latest
+    # The newest ESPHome only reports: a break there should not block a change that works with the tested one
+    continue-on-error: ${{ matrix.esphome == 'latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [esp8266, esp32c6]
+        esphome: ["2026.11.3", latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install ESPHome
+        run: |
+          if [ "${{ matrix.esphome }}" = latest ]; then pip install esphome; else pip install "esphome==${{ matrix.esphome }}"; fi
+          esphome version
+
+      - name: Cache PlatformIO and ESP-IDF
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/esphome
+          key: ${{ runner.os }}-${{ matrix.target }}-esphome-${{ matrix.esphome }}
+
+      - name: Check the configuration
+        run: esphome config tests/build-${{ matrix.target }}.yaml
+
+      - name: Compile
+        run: esphome compile tests/build-${{ matrix.target }}.yaml
+
+  example:
+    name: Example configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install ESPHome
+        run: pip install "esphome==2026.11.3"
+
+      - name: Check the example (placeholder secrets)
+        run: |
+          cat > examples/secrets.yaml <<'EOF'
+          api_encryption_key: "0000000000000000000000000000000000000000000="
+          ota_password: "example"
+          wifi_ssid: "example"
+          wifi_password: "example-password"
+          amis_key: "00112233445566778899AABBCCDDEEFF"
+          EOF
+          esphome config examples/amis-esp12e.yaml

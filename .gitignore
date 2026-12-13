@@ -3,3 +3,5 @@ CLAUDE.md
 __pycache__/
 *.pyc
 tests/secrets.yaml
+examples/secrets.yaml
+examples/.esphome/
