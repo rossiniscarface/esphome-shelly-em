@@ -8,7 +8,7 @@ Home Assistant sensor.
 Tested with a **Solakon ONE** battery and a Siemens AMIS smart meter read by
 [esphome-amis](https://github.com/openmeter-at/esphome-amis).
 
-**Status:** 0.1.1. Tested on an ESP32-C6 with a Solakon ONE; ESP8266 builds but is not yet tested on hardware.
+**Status:** 0.1.2. Tested on an ESP32-C6 with a Solakon ONE and on an ESP8266 AMIS reading head at the bench.
 
 ## What it does
 
@@ -39,7 +39,7 @@ What it does not do: switches, Modbus TCP, WebSocket or UDP RPC, BLE, three sepa
 
 ```yaml
 external_components:
-  - source: github://rossiniscarface/esphome-shelly-em@v0.1.1
+  - source: github://rossiniscarface/esphome-shelly-em@v0.1.2
     components: [shelly_em]
 
 web_server:

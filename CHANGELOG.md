@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (2026-12-13)
 
 - `POST /rpc` without a usable JSON body (none, more than 512 bytes, or sent as form data, which is what `curl -d`
   does) now answers HTTP 400 with an error message instead of the list of methods.
