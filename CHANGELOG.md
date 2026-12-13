@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `POST /rpc` without a usable JSON body (none, more than 512 bytes, or sent as form data, which is what `curl -d`
+  does) now answers HTTP 400 with an error message instead of the list of methods.
+- The body is only taken if it arrived completely for this request. Before, a cut-off body could be picked up
+  by the next request at the same address.
+
 ## 0.1.1 (2026-12-13)
 
 - ESP32: answer HTTP 503 when the meter data is stale. The ESP-IDF web server sent 500 for every status code it

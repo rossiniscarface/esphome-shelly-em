@@ -21,7 +21,7 @@ Tested with a **Solakon ONE** battery and a Siemens AMIS smart meter read by
   | `GET /rpc` | list of methods |
   | `GET /rpc/<Method>[?id=0]` | plain result object (what the Solakon ONE polls: `EM.GetStatus`) |
   | `POST /rpc/<Method>` | plain result object |
-  | `POST /rpc` with `{"id":1,"method":"EM.GetStatus"}` | JSON-RPC envelope `{"id":1,"src":...,"result":{...}}` |
+  | `POST /rpc` with `{"id":1,"method":"EM.GetStatus"}` | JSON-RPC envelope `{"id":1,"src":...,"result":{...}}`; needs `Content-Type: application/json`, else HTTP 400 |
 
   Methods: `EM.GetStatus`, `EMData.GetStatus`, `EM.GetConfig`, `Shelly.GetDeviceInfo`, `Shelly.ListMethods`.
 * Announces the device via mDNS as `_shelly._tcp` with the TXT records of a Pro 3EM (`id`, `mac`, `app`,

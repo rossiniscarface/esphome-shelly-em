@@ -175,6 +175,7 @@ void ShellyEm::handleBody(AsyncWebServerRequest *request, uint8_t *data, size_t 
   if (index == 0) {
     this->body_.clear();
     this->body_request_ = request;
+    this->body_total_ = total;
   }
   if (this->body_request_ != request || total > MAX_BODY)
     return;
@@ -185,8 +186,14 @@ void ShellyEm::handleRequest(AsyncWebServerRequest *request) {
   char path[64];
   get_path(request, path, sizeof(path));
   std::string body;
+  bool too_long = false;
   if (this->body_request_ == request) {
-    body.swap(this->body_);
+    // Only a complete body counts: a request whose body was cut off never gets here, and the next request can
+    // have the same address (the ESP-IDF server keeps the request object on the stack).
+    too_long = this->body_total_ > MAX_BODY;
+    if (!too_long && this->body_.size() == this->body_total_)
+      body.swap(this->body_);
+    this->body_.clear();
     this->body_request_ = nullptr;
   }
 
@@ -197,8 +204,15 @@ void ShellyEm::handleRequest(AsyncWebServerRequest *request) {
     code = this->build_result("Shelly.GetDeviceInfo", out);
   } else if (strncmp(path, "/rpc/", 5) == 0 && path[5] != '\0') {
     code = this->build_result(path + 5, out);
-  } else if (request->method() == HTTP_POST && !body.empty()) {
-    code = this->rpc_envelope(body, out);
+  } else if (request->method() == HTTP_POST) {
+    // The web servers only pass on a body with a Content-Type other than form data (curl -d sends form data)
+    if (too_long) {
+      code = error(out, 400, "Request too long");
+    } else if (body.empty()) {
+      code = error(out, 400, "No JSON body (Content-Type: application/json)");
+    } else {
+      code = this->rpc_envelope(body, out);
+    }
   } else {
     code = this->build_result("Shelly.ListMethods", out);
   }

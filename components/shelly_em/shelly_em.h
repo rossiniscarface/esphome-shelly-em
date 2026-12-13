@@ -79,6 +79,7 @@ class ShellyEm : public Component, public AsyncWebHandler {
   bool has_power_{false};
   std::string body_;
   const AsyncWebServerRequest *body_request_{nullptr};
+  size_t body_total_{0};
 };
 
 }  // namespace shelly_em
